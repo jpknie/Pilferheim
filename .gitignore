@@ -1,0 +1,6 @@
+.VSCode/
+.idea/
+.target/
+target/
+frontend/node_modules/
+
