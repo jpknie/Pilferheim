@@ -1,6 +1,9 @@
-.VSCode/
+.vscode/
 .idea/
 .target/
 target/
 frontend/node_modules/
+*.o
+*/*.o
+**/*.o
 

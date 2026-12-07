@@ -4,10 +4,30 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
+    <title>Pilferheim</title>
   </head>
   <body>
-    <div id="app"></div>
+    <main id="stage">
+      <div id="app"></div>
+      <output id="backend-status">Connecting to backend…</output>
+    </main>
+    <template id="main-menu-template">
+      <section class="main-menu" aria-labelledby="menu-title">
+        <div class="menu-frame" aria-hidden="true">
+          <span class="menu-frame__corner"></span>
+          <span class="menu-frame__corner"></span>
+          <span class="menu-frame__corner"></span>
+          <span class="menu-frame__corner"></span>
+        </div>
+        <h1 id="menu-title">Pilferheim</h1>
+        <nav class="menu-options" aria-label="Main menu">
+          <button type="button">Join game</button>
+          <button type="button">Create game</button>
+          <button type="button">Settings</button>
+        </nav>
+        <output class="menu-feedback"></output>
+      </section>
+    </template>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

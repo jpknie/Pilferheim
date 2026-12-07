@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pilferheim messages",
+  "oneOf": [{"$ref": "#/$defs/clientMessage"}, {"$ref": "#/$defs/serverMessage"}],
+  "$defs": {
+    "clientMessage": {
+      "allOf": [{"$ref": "#/$defs/envelope"}],
+      "properties": {"type": {"const": "command"}, "reply_to": false},
+      "oneOf": [
+        {
+          "properties": {
+            "target": {"const": "lobby"},
+            "action": {"const": "join"},
+            "data": {
+              "type": "object",
+              "properties": {"name": {"type": "string", "minLength": 1}},
+              "required": ["name"],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "target": {"const": "lobby"},
+            "action": {"const": "leave"},
+            "data": {"type": "object", "properties": {}, "required": [], "additionalProperties": false}
+          }
+        },
+        {
+          "properties": {
+            "target": {"const": "player"},
+            "action": {"const": "move"},
+            "data": {
+              "type": "object",
+              "properties": {
+                "x": {"type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991},
+                "y": {"type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991}
+              },
+              "required": ["x", "y"],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "target": {"const": "player"},
+            "action": {"const": "attack"},
+            "data": {
+              "type": "object",
+              "properties": {
+                "target_id": {"type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991}
+              },
+              "required": ["target_id"],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "target": {"const": "turn"},
+            "action": {"const": "end_turn"},
+            "data": {"type": "object", "properties": {}, "required": [], "additionalProperties": false}
+          }
+        }
+      ]
+    },
+    "serverMessage": {
+      "oneOf": [
+        {
+          "allOf": [{"$ref": "#/$defs/envelope"}],
+          "properties": {"type": {"const": "event"}},
+          "oneOf": [
+            {
+              "properties": {
+                "target": {"const": "turn"},
+                "action": {"const": "changed"},
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "active_player_id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": ["active_player_id"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "properties": {
+                "target": {"const": "entity"},
+                "action": {"const": "moved"},
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "entity_id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "x": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": ["entity_id", "x", "y"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "properties": {
+                "target": {"const": "game"},
+                "action": {"const": "narrative"},
+                "data": {
+                  "type": "object",
+                  "properties": {"text": {"type": "string", "minLength": 1}},
+                  "required": ["text"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [{"$ref": "#/$defs/envelope"}],
+          "properties": {
+            "type": {"const": "error"},
+            "data": {
+              "type": "object",
+              "properties": {
+                "code": {"type": "string", "minLength": 1},
+                "message": {"type": "string", "minLength": 1}
+              },
+              "required": ["code", "message"],
+              "additionalProperties": false
+            }
+          },
+          "oneOf": [
+            {"properties": {"target": {"const": "lobby"}, "action": {"const": "join"}}},
+            {"properties": {"target": {"const": "lobby"}, "action": {"const": "leave"}}},
+            {"properties": {"target": {"const": "player"}, "action": {"const": "move"}}},
+            {"properties": {"target": {"const": "player"}, "action": {"const": "attack"}}},
+            {"properties": {"target": {"const": "turn"}, "action": {"const": "end_turn"}}}
+          ],
+          "required": ["reply_to"]
+        }
+      ]
+    },
+    "envelope": {
+      "type": "object",
+      "required": ["message_id", "type", "target", "action", "data"],
+      "additionalProperties": false,
+      "properties": {
+        "message_id": {"type": "string", "minLength": 1},
+        "type": {"type": "string"},
+        "target": {"type": "string"},
+        "action": {"type": "string"},
+        "data": {"type": "object"},
+        "reply_to": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}
